@@ -1,0 +1,49 @@
+# Configuration
+config/google_sheets.php
+config/database.php
+config/*.local.php
+
+# Fichiers de sauvegarde
+database/backup_*.sql
+database/*.backup
+
+# Logs et fichiers temporaires
+*.log
+*.tmp
+*.temp
+database/sync_log.txt
+
+# Données sensibles
+*.token
+*.key
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Composer
+vendor/
+composer.lock
+
+# Node modules
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Uploads
+uploads/
+temp/
+
+# Fichiers de cache
+cache/
+*.cache

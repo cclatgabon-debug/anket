@@ -1,0 +1,130 @@
+# ── Sécurité ANKET ────────────────────────────────────────────────────────
+
+# Désactiver la liste des répertoires
+Options -Indexes
+
+# Bloquer l'accès direct aux dossiers sensibles
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /anket/
+
+    # ── Bloquer accès aux dossiers sensibles ─────────────────────────────
+    RewriteRule ^database/.*$ - [F,L]
+    RewriteRule ^includes/.*$ - [F,L]
+    RewriteRule ^vendor/.*$ - [F,L]
+    RewriteRule ^scripts/.*$ - [F,L]
+
+    # ── Ne pas réécrire les fichiers/dossiers qui existent réellement ─────
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # ── URLs propres → pages réelles ─────────────────────────────────────
+    # Racine
+    RewriteRule ^connexion$                     index.php [L]
+    RewriteRule ^deconnexion$                   logout.php [L]
+    RewriteRule ^tableau-de-bord$               dashboard.php [L]
+    RewriteRule ^recherche$                     search.php [L]
+
+    # Rapports
+    RewriteRule ^rapports$                      pages/rapports/index.php [L]
+    RewriteRule ^rapports/tableau-de-bord$      pages/rapports/tableau-bord.php [L]
+    RewriteRule ^rapports/global$               pages/rapports/global.php [L]
+    RewriteRule ^rapports/analyse-croisee$      pages/rapports/analyse-croisee.php [L]
+    RewriteRule ^rapports/carte$                pages/rapports/carte.php [L]
+    RewriteRule ^rapports/export$               pages/rapports/export.php [L]
+    RewriteRule ^rapports/hygiene-menstruelle$        pages/rapports/hygiene-menstruelle.php [QSA,L]
+    RewriteRule ^rapports/global-hygiene$            pages/rapports/global-hygiene.php [QSA,L]
+    RewriteRule ^rapports/analyse-croisee-hygiene$   pages/rapports/analyse-croisee-hygiene.php [QSA,L]
+    RewriteRule ^rapports/export-hygiene$            pages/rapports/export-hygiene.php [QSA,L]
+    RewriteRule ^enquetes/questionnaire-hygiene$     pages/enquetes/questionnaire-hygiene.php [QSA,L]
+    RewriteRule ^enquetes/saisie-hygiene$            pages/enquetes/saisie-hygiene.php [QSA,L]
+
+    # Enquêtes
+    RewriteRule ^enquetes$                      pages/enquetes/index.php [L]
+    RewriteRule ^enquetes/liste$                pages/enquetes/liste.php [L]
+    RewriteRule ^enquetes/creer$                pages/enquetes/creer.php [L]
+    RewriteRule ^enquetes/detail$               pages/enquetes/detail.php [QSA,L]
+    RewriteRule ^enquetes/valider$              pages/enquetes/valider.php [QSA,L]
+    RewriteRule ^enquetes/supprimer$            pages/enquetes/supprimer.php [QSA,L]
+    RewriteRule ^enquetes/import$               pages/enquetes/import.php [L]
+    RewriteRule ^enquetes/import-google-forms$  pages/enquetes/import-google-forms.php [L]
+    RewriteRule ^enquetes/import-avance$        pages/enquetes/import-avance.php [L]
+    RewriteRule ^enquetes/questionnaires$       pages/enquetes/liste-questionnaires.php [L]
+    RewriteRule ^enquetes/questionnaire/([0-9]+)$ pages/enquetes/voir-questionnaire.php?id=$1 [QSA,L]
+    RewriteRule ^enquetes/nouveau-gyts$         pages/enquetes/questionnaire-tabac.php [QSA,L]
+    RewriteRule ^enquetes/saisie-rapide$        pages/enquetes/saisie-rapide.php [L]
+
+    # Campagnes
+    RewriteRule ^campagnes$                     pages/campagnes/liste.php [L]
+    RewriteRule ^campagnes/creer$               pages/campagnes/creer.php [L]
+    RewriteRule ^campagnes/detail$              pages/campagnes/detail.php [QSA,L]
+    RewriteRule ^campagnes/modifier$            pages/campagnes/modifier.php [QSA,L]
+    RewriteRule ^campagnes/supprimer$           pages/campagnes/supprimer.php [QSA,L]
+    RewriteRule ^campagnes/etablissements$      pages/campagnes/etablissements.php [QSA,L]
+
+    # Établissements
+    RewriteRule ^etablissements$                pages/etablissements/liste.php [L]
+    RewriteRule ^etablissements/creer$          pages/etablissements/creer.php [L]
+    RewriteRule ^etablissements/detail$         pages/etablissements/detail.php [QSA,L]
+    RewriteRule ^etablissements/modifier$       pages/etablissements/modifier.php [QSA,L]
+    RewriteRule ^etablissements/supprimer$      pages/etablissements/supprimer.php [QSA,L]
+
+    # Administration
+    RewriteRule ^admin/utilisateurs$            pages/admin/utilisateurs.php [L]
+    RewriteRule ^admin/modifier$                pages/admin/modifier.php [QSA,L]
+    RewriteRule ^admin/supprimer$               pages/admin/supprimer.php [QSA,L]
+    RewriteRule ^admin/logs$                    pages/admin/logs.php [L]
+    RewriteRule ^admin/templates-pv$            pages/admin/templates-pv.php [L]
+    RewriteRule ^admin/provinces$               pages/admin/provinces.php [L]
+
+    # Agent
+    RewriteRule ^agent$                         pages/agent/accueil.php [L]
+    RewriteRule ^agent/saisir$                  pages/agent/saisir.php [L]
+    RewriteRule ^agent/mes-saisies$             pages/agent/mes-saisies.php [L]
+
+    # Notifications
+    RewriteRule ^notifications$                 pages/notifications/index.php [L]
+
+    # Pages publiques
+    RewriteRule ^$                              pages/public/accueil.php [L]
+    RewriteRule ^accueil$                       pages/public/accueil.php [L]
+    RewriteRule ^resultats$                       pages/public/resultats.php [QSA,L]
+    RewriteRule ^inscription$                     pages/enquetes/inscription.php [L]
+
+    # PV
+    RewriteRule ^pv$                            pages/pv/liste.php [L]
+    RewriteRule ^pv/generer$                    pages/pv/generer.php [QSA,L]
+    RewriteRule ^pv/generer-ville$              pages/pv/generer-ville.php [QSA,L]
+    RewriteRule ^pv/generer-province$           pages/pv/generer-province.php [QSA,L]
+
+    # Provinces & Villes
+    RewriteRule ^provinces$                     pages/provinces/liste.php [L]
+
+    # Erreur 404
+    ErrorDocument 404 pages/public/erreur.php
+
+</IfModule>
+
+# Bloquer accès aux fichiers sensibles
+<FilesMatch "\.(sql|env|log|sh|bat|json|lock|md|ini|cfg)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Autoriser composer.json/lock seulement si nécessaire (désactivé en prod)
+<FilesMatch "^(composer\.(json|lock)|README\.md)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# En-têtes de sécurité HTTP
+<IfModule mod_headers.c>
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# Désactiver la signature du serveur
+ServerSignature Off

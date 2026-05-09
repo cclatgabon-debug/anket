@@ -1,0 +1,56 @@
+code,nom,type_etablissement,ville,effectif_eleves
+EST-001,Lycée André Gustave ANGUILET,lycee,Libreville,3958
+EST-002,CES d'Alenakiri,college,Libreville,1765
+EST-003,Lycée d'Alenakiri,lycee,Libreville,932
+EST-004,Lycée Technique OMAR BONGO et Lycée Technique de Libreville,lycee,Libreville,4682
+EST-005,Lycée Paul EMANE EYEGHE,lycee,Libreville,3900
+EST-006,Lycée Technique de Bikele,lycee,Libreville,1520
+EST-007,Lycée Public de Bikele,lycee,Libreville,4800
+EST-008,Lycée Montpellier,lycee,Libreville,3532
+EST-009,CES Jean Hilaire AUBAM EYEGHE,college,Libreville,5452
+EST-010,Lycée Jean Hilaire AUBAM EYEGHE,lycee,Libreville,3331
+EST-011,Lycée Jean Baptiste OBIANG ETOUGHE de SIBANG,lycee,Sibang,7723
+EST-012,Lycée Diba Diba,lycee,Libreville,1523
+EST-013,CES de Bikele,college,Libreville,3045
+EST-014,Lycée Georges MABIGNATH,lycee,Libreville,4039
+EST-015,CES Georges MABIGNATH,college,Libreville,2946
+EST-016,Lycée Akebe Ville,lycee,Libreville,3223
+EST-017,CES d'awendje,college,Awendje,2380
+EST-018,Lycée Public d'awendje,lycee,Awendje,719
+EST-019,CES Damas,college,Libreville,1635
+EST-020,Lycée Évangélique de Melen,lycee,Melen,1129
+EST-021,Collège Raymond Boukat,college,Libreville,4000
+EST-022,Lycée Sainte Marie,lycee,Libreville,1172
+EST-023,Lycee Bessieux,lycee,Libreville,877
+EST-024,Lycée Évangélique Baraka,lycee,Libreville,108
+EST-025,Lycée Alliance Chrétienne Jean Marie BAKOKO,lycee,Libreville,1389
+EST-026,CES Public Ambaye Olivier (PAO),college,Libreville,792
+EST-027,Lycée Évangélique de la SNI,lycee,Libreville,329
+EST-028,Lycée Immaculée Conception,lycee,Libreville,1308
+EST-029,Collège Bessieux,college,Libreville,1258
+EST-030,Lycée MIKOLONGO,lycee,Mikolongo,2417
+EST-031,CES Louis BIGMANN,college,Libreville,1246
+EST-032,Lycée Évangélique du B2,lycee,Libreville,350
+EST-033,Lycée et CES Avorbam,lycee,Avorbam,3500
+EST-034,Lycée Cimenterie,lycee,Libreville,1267
+EST-035,Lycée Lubin Martial NTOUTOUM,lycee,Libreville,4472
+EST-036,CES de Meyang,college,Meyang,212
+EST-037,Lycée Technique de NTOUM,lycee,Ntoum,800
+EST-038,Lycée public de Ntoum,lycee,Ntoum,1500
+EST-039,Lycée Public Marcelin NDONG BIE,lycee,Libreville,1500
+EST-040,CES Akanda,college,Akanda,928
+EST-041,Lycée Paul Indjendjet Ngondjout,lycee,Libreville,3372
+EST-042,Lycée Paul INDJENDJET GONDJOUT,lycee,Libreville,3372
+EST-043,CES Ange MBA,college,Libreville,1091
+EST-044,Lycée BA OUMAR,lycee,Libreville,4400
+EST-045,Lycée Nelson MANDELA,lycee,Libreville,3882
+EST-046,Lycée Quaben,lycee,Libreville,1241
+EST-047,Lycée QUABEN,lycee,Libreville,1241
+EST-048,Lycée Vincent de Paul NYONDA,lycee,Libreville,2375
+EST-049,Lycée Pascal Nze Bie (Cocobeach),lycee,Cocobeach,497
+EST-050,Lycée NTCHORERE,lycee,Ntchorere,650
+EST-051,Lycée Pascal NZE BIE,lycee,Libreville,497
+EST-052,Lycée Raymond Boukat,lycee,Libreville,5227
+EST-053,Lycée Mohamed ARISSANI,lycee,Libreville,2828
+EST-054,CES MBA 1,college,Libreville,2700
+EST-055,CES DU CAP,college,Libreville,450
